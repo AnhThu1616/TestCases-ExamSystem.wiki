@@ -1,22 +1,115 @@
-| STT | Test Case ID | Description                         | Step                                       | Expected Result                       |
-|-----|--------------|-------------------------------------|--------------------------------------------|---------------------------------------|
-| 1   | CF-01        | Admin chỉnh số câu hỏi mỗi đề       | Mở config → nhập 20 câu/đề → Save          | Lưu thành công                        |
-| 2   | CF-02        | User thường chỉnh config            | Login user thường → vào config             | Báo lỗi không có quyền                 |
-| 3   | CF-03        | Nhập số câu hỏi âm                  | Config = -5 → Save                         | Báo lỗi giá trị không hợp lệ           |
-| 4   | CF-04        | Nhập số câu hỏi > 200               | Config = 500 → Save                        | Báo lỗi vượt quá giới hạn              |
-| 5   | CF-05        | Đổi thời gian làm bài hợp lệ        | Nhập 60 phút → Save                        | Lưu thành công                        |
-| 6   | CF-06        | Nhập thời gian âm                   | Nhập -30 → Save                            | Báo lỗi                                |
-| 7   | CF-07        | Nhập thời gian > 300                | Nhập 1000 phút → Save                      | Báo lỗi vượt giới hạn                  |
-| 8   | CF-08        | Chỉnh shuffle câu hỏi ON            | Bật → Save                                 | Lưu thành công                        |
-| 9   | CF-09        | Chỉnh shuffle OFF                   | Tắt → Save                                 | Lưu thành công                        |
-| 10  | CF-10        | Nhập config rỗng                    | Không nhập gì → Save                       | Báo lỗi yêu cầu nhập                   |
-| 11  | CF-11        | Nhập config sai kiểu dữ liệu        | Nhập chữ “abc”                             | Báo lỗi kiểu dữ liệu không hợp lệ      |
-| 12  | CF-12        | Reset config về mặc định            | Nhấn Reset                                 | Config trở lại giá trị mặc định        |
-| 13  | CF-13        | Kiểm tra config lưu DB              | Lưu config → mở DB                         | DB có dữ liệu config mới               |
-| 14  | CF-14        | Tải config bằng file JSON hợp lệ    | Upload file config.json → Submit           | Import thành công                      |
-| 15  | CF-15        | Upload file config sai định dạng    | Upload file config.txt                     | Báo lỗi                                |
-| 16  | CF-16        | Admin xóa cấu hình                  | Nhấn Delete config                         | Config bị xóa                          |
-| 17  | CF-17        | Đổi ngôn ngữ hệ thống               | Config language = “English”                | Hệ thống hiển thị tiếng Anh            |
-| 18  | CF-18        | Nhập config max user concurrent     | Nhập 100 → Save                            | Lưu thành công                        |
-| 19  | CF-19        | Nhập config max user sai            | Nhập -10                                   | Báo lỗi                                |
-| 20  | CF-20        | Server mất kết nối khi lưu config   | Save config lúc server down                | Báo lỗi "Server not responding"        |
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+
+<meta name=Generator content="Microsoft Excel">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+x\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<style>
+<!--.font0
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;}
+.font1
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-left:1px;
+	padding-right:1px;
+	mso-ignore:padding;
+	color:#000000;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	mso-number-format:General;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	text-align:general;
+	vertical-align:middle;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-protection:locked visible;}
+.et2
+	{font-weight:700;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et3
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et4
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:left;
+	white-space:normal;}
+.et5
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	white-space:normal;}
+-->
+</style>
+</head>
+<body>
+<!--StartFragment-->
+
+STT | Test Case ID | Description | Step | Expected Result
+-- | -- | -- | -- | --
+1 | CO-1 | Chọn 10 câu hỏi | Set số câu = 10 | Sinh ra đề 10 câu
+2 | CO-2 | Chọn số câu > số có sẵn | Chọn 100 câu khi chỉ có 50 | Báo lỗi
+3 | CO-3 | Chọn độ khó dễ | Set “Easy” | Đề toàn câu dễ
+4 | CO-4 | Chọn độ khó trung bình | Set “Medium” | Đề toàn câu TB
+5 | CO-5 | Chọn số mã đề = 5 | Set 5 | Sinh 5 mã khác nhau
+6 | CO-6 | Chọn 0 mã đề | Set 0 | Báo lỗi
+7 | CO-7 | Chọn cấu hình hợp lệ | Số câu 20, mã đề 3 | Sinh thành công
+8 | CO-8 | Lưu cấu hình mặc định | Chọn save default | Cấu hình lưu thành công
+9 | CO-9 | Chọn số câu = 20 | Config = 20 → Save | Đề có 20 câu
+10 | CO-10 | Nhập số câu âm | -5 → Save | Báo lỗi
+11 | CO-11 | Chọn chỉ lý thuyết | Save | Sinh đề toàn lý thuyết
+12 | CO-12 | Chọn chỉ tính toán | Save | Sinh đề toàn tính toán
+13 | CO-13 | Chọn trộn ngẫu nhiên | Save | Sinh đề random
+14 | CO-14 | Bỏ trống config | Save | Báo lỗi
+15 | CO-15 | Lưu config thành công | Save | Config lưu DB
+16 | CO-16 | Load lại config | Refresh | Hiển thị config cũ
+17 | CO-17 | Config không quyền | User thường → Save | Báo lỗi
+18 | CO-18 | Config nhiều bộ đề | Save cho 3 bộ đề | Lưu thành công
+19 | CO-19 | Đổi thời gian làm bài | Chọn 60p | Lưu thành công
+20 | CO-20 | Đổi ngôn ngữ giao diện | VN → EN | Hiển thị tiếng Anh
+21 | CO-21 | Bật chế độ shuffle đáp án | Save | Đáp án random
+22 | CO-22 | Bật watermark | Save | File PDF có watermark
+23 | CO-23 | Tắt watermark | Save | File PDF không có watermark
+24 | CO-24 | Config auto save | Chỉnh → không bấm Save | Tự động lưu
+25 | CO-25 | Reset config | Nhấn Reset | Về mặc định
+26 | CO-26 | Export config | Nhấn Export | File config .json tạo thành công
+
+
+<!--EndFragment-->
+</body>
+
+</html>
