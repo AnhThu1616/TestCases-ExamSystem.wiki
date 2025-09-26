@@ -1,22 +1,115 @@
-| STT | Test Case ID | Description                              | Step                                            | Expected Result                                |
-|-----|--------------|------------------------------------------|-------------------------------------------------|------------------------------------------------|
-| 1   | GN-01        | Sinh đề với 10 câu hợp lệ                | Chọn 10 → Generate                              | Sinh ra đề có 10 câu                           |
-| 2   | GN-02        | Sinh đề với 20 câu hợp lệ                | Chọn 20 → Generate                              | Sinh ra đề có 20 câu                           |
-| 3   | GN-03        | Sinh đề với số câu vượt giới hạn         | Chọn 500 → Generate                             | Báo lỗi vượt quá số câu tối đa                 |
-| 4   | GN-04        | Sinh đề với 0 câu                        | Chọn 0 → Generate                               | Báo lỗi không hợp lệ                           |
-| 5   | GN-05        | Sinh 2 đề khác nhau                      | Generate 2 lần                                  | Hai đề khác nhau thứ tự câu hỏi                |
-| 6   | GN-06        | Sinh nhiều đề cùng lúc                   | Chọn 5 → Generate                               | Hệ thống tạo đủ 5 đề khác nhau                 |
-| 7   | GN-07        | Sinh đề khi không có câu hỏi trong DB    | DB rỗng → Generate                              | Báo lỗi “Không có dữ liệu”                     |
-| 8   | GN-08        | Sinh đề có shuffle câu hỏi               | Config shuffle = ON → Generate                  | Đề được trộn thứ tự câu                        |
-| 9   | GN-09        | Sinh đề không shuffle                    | Config shuffle = OFF → Generate                 | Đề giữ nguyên thứ tự câu                       |
-| 10  | GN-10        | Sinh đề có shuffle đáp án                | Config shuffleAnswer = ON → Generate            | Đáp án được trộn ngẫu nhiên                    |
-| 11  | GN-11        | Sinh đề có số lượng lớn (100 đề)         | Chọn 100 → Generate                             | Hệ thống tạo 100 đề thành công                 |
-| 12  | GN-12        | Sinh đề đồng thời nhiều user             | 10 user Generate cùng lúc                       | Hệ thống xử lý ổn định                         |
-| 13  | GN-13        | Sinh đề với nhiều loại câu hỏi (LT+TH)   | DB có 2 loại câu → Generate                     | Đề có cả lý thuyết và thực hành                |
-| 14  | GN-14        | Sinh đề khi server mất kết nối           | Generate lúc server down                        | Báo lỗi "Server not responding"                |
-| 15  | GN-15        | Sinh đề khi DB lỗi                       | DB lỗi → Generate                               | Báo lỗi "Database error"                       |
-| 16  | GN-16        | Sinh đề với thời gian config             | Config time = 60 phút → Generate                | Đề hiển thị 60 phút                            |
-| 17  | GN-17        | Sinh đề với cấu hình mặc định            | Không chỉnh config → Generate                   | Sinh đề theo mặc định                          |
-| 18  | GN-18        | Sinh đề xong kiểm tra log                | Generate → kiểm tra log                         | Log ghi lại hành động Generate                 |
-| 19  | GN-19        | Sinh đề có ID duy nhất                   | Generate 2 đề                                   | Mỗi đề có ID khác nhau                         |
-| 20  | GN-20        | Sinh đề khi kết nối mạng chập chờn        | Generate khi mạng yếu                           | Có thể timeout, hiển thị lỗi kết nối           |
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+
+<meta name=Generator content="Microsoft Excel">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+x\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<style>
+<!--.font0
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;}
+.font1
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-left:1px;
+	padding-right:1px;
+	mso-ignore:padding;
+	color:#000000;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	mso-number-format:General;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	text-align:general;
+	vertical-align:middle;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-protection:locked visible;}
+.et2
+	{font-weight:700;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et3
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et4
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:left;
+	white-space:normal;}
+.et5
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	white-space:normal;}
+-->
+</style>
+</head>
+<body>
+<!--StartFragment-->
+
+STT | Test Case ID | Description | Step | Expected Result
+-- | -- | -- | -- | --
+1 | GE-1 | Sinh 1 mã đề | Click Generate | Xuất đề 1
+2 | GE-2 | Sinh nhiều mã đề (3) | Set 3 | Xuất 3 đề khác nhau
+3 | GE-3 | Sinh đáp án kèm đề | Tick “Sinh đáp án” | Xuất thêm file đáp án
+4 | GE-4 | Xáo trộn câu hỏi | Tick shuffle → Generate | Câu hỏi trộn thứ tự
+5 | GE-5 | Xáo trộn đáp án | Tick shuffle answer | Đáp án thay đổi
+6 | GE-6 | Sinh đề từ file pdf | Upload pdf | Sinh thành công
+7 | GE-7 | Sinh đề khi file lỗi | Upload file sai format | Báo lỗi
+8 | GE-8 | Kiểm tra sinh nhanh | Generate 10 đề | Hoàn tất < 10s
+9 | GE-9 | Sinh đề thành công với số câu hợp lệ (10) | Nhập số câu = 10 → Nhấn Generate | Đề được sinh đủ 10 câu
+10 | GE-10 | Sinh đề với số câu = 0 | Nhập số câu = 0 → Generate | Hiện thông báo lỗi
+11 | GE-11 | Sinh đề vượt quá số câu tối đa (100) | Nhập số câu = 200 → Generate | Hiện cảnh báo và từ chối
+12 | GE-12 | Sinh đề với số câu lẻ (ví dụ 13) | Nhập 13 → Generate | Đề được sinh ra đủ 13 câu
+13 | GE-13 | Mỗi đề phải khác nhau | Sinh 2 đề liên tiếp | Nội dung câu hỏi khác nhau
+14 | GE-14 | Sinh đề khi chưa upload dữ liệu | Chưa upload file → Generate | Hiện cảnh báo "chưa có dữ liệu"
+15 | GE-15 | Sinh đề khi file câu hỏi rỗng | Upload file rỗng → Generate | Hiện thông báo lỗi
+16 | GE-16 | Sinh đề có cả lý thuyết và tính toán | Upload data đủ → Generate | Đề sinh ra chứa mix 2 loại
+17 | GE-17 | Sinh đề có đánh số tự động | Generate 3 đề | Các đề được đánh số "Đề 1, Đề 2, Đề 3"
+18 | GE-18 | Sinh đề với cấu hình chỉ lý thuyết | Chọn type = "Theory" | Đề chỉ có câu lý thuyết
+19 | GE-18 | Sinh đề với cấu hình chỉ bài toán | Chọn type = "Calculation" | Đề chỉ có bài toán
+20 | GE-20 | Kiểm tra thời gian sinh đề nhanh | Generate 10 đề | Mất < 5 giây
+21 | GE-21 | Sinh đề liên tục nhiều lần | Nhấn Generate 10 lần | Không bị crash
+22 | GE-22 | Sinh đề trong tình trạng server bận | Server simulate overload | Vẫn trả về đề hoặc báo lỗi gọn gàng
+23 | GE-23 | Sinh đề và preview trước khi tải | Generate → Preview | Hiện bản xem trước
+24 | GE-24 | Sinh đề khi có 1 câu hỏi duy nhất | Upload file 1 câu → Generate | Đề sinh ra lặp lại/ báo lỗi
+25 | GE-25 | Sinh đề với dữ liệu chứa ký tự đặc biệt | Upload file có ký tự lạ | Vẫn sinh đề chính xác
+26 | GE-26 | Sinh đề khi user hủy giữa chừng | Nhấn Cancel khi đang generate | Dừng tiến trình, không lưu đề
+
+
+<!--EndFragment-->
+</body>
+
+</html>
