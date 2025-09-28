@@ -1,22 +1,109 @@
-| STT | Test Case ID | Description                          | Step                                      | Expected Result                             |
-|-----|--------------|--------------------------------------|-------------------------------------------|---------------------------------------------|
-| 1   | UQ-01        | Upload file .docx hợp lệ             | Chọn file câu hỏi.docx → Submit           | Hệ thống import thành công                  |
-| 2   | UQ-02        | Upload file .txt hợp lệ              | Chọn file.txt → Submit                    | Import thành công                           |
-| 3   | UQ-03        | Upload file sai định dạng            | Chọn file.exe → Submit                    | Báo lỗi định dạng không hỗ trợ              |
-| 4   | UQ-04        | Upload file dung lượng > 50MB        | Upload file lớn                           | Báo lỗi dung lượng vượt quá giới hạn        |
-| 5   | UQ-05        | Upload file rỗng                     | Chọn file 0KB → Submit                    | Báo lỗi file trống                          |
-| 6   | UQ-06        | Upload file chứa 1 câu hỏi           | Upload file có 1 câu hỏi                  | Import thành công                           |
-| 7   | UQ-07        | Upload file chứa 100 câu hỏi         | Upload file 100 câu                       | Import thành công                           |
-| 8   | UQ-08        | Upload file chứa câu hỏi trùng       | Upload file có 2 câu giống nhau           | Báo lỗi câu hỏi trùng                       |
-| 9   | UQ-09        | Upload file thiếu đáp án đúng        | Upload file không đánh dấu đáp án          | Báo lỗi thiếu đáp án đúng                   |
-| 10  | UQ-10        | Upload file nhiều đáp án đúng        | Upload file có 2 đáp án đều đúng           | Báo lỗi chỉ cho phép 1 đáp án đúng          |
-| 11  | UQ-11        | Upload file ký tự đặc biệt           | Upload file chứa “@#$%^”                  | Import thành công, hiển thị chính xác       |
-| 12  | UQ-12        | Upload file UTF-8 tiếng Việt         | Upload file có chữ “Đặng Văn A”            | Import thành công, giữ nguyên tiếng Việt    |
-| 13  | UQ-13        | Upload file sai cấu trúc             | Upload file không đúng template            | Báo lỗi sai định dạng file                  |
-| 14  | UQ-14        | Upload file bị lỗi đọc               | Upload file đang mở bị khóa                | Báo lỗi "File cannot be read"               |
-| 15  | UQ-15        | Upload file virus                    | Upload file chứa mã độc                    | Hệ thống chặn, báo "File contains malware"  |
-| 16  | UQ-16        | Upload file lớn trong thời gian dài  | Upload file >30MB, mất 2 phút              | Upload thành công hoặc timeout nếu lỗi      |
-| 17  | UQ-17        | Upload nhiều file 1 lần              | Chọn 5 file → Submit                      | Import tất cả file thành công               |
-| 18  | UQ-18        | Upload song song nhiều user          | 5 user cùng upload                        | Hệ thống xử lý ổn định                      |
-| 19  | UQ-19        | Upload file có hình ảnh              | Upload file có câu hỏi kèm hình            | Import thành công, hiển thị đúng            |
-| 20  | UQ-20        | Upload file khi server mất kết nối   | Upload file khi server down                | Báo lỗi "Server not responding"             |
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+
+<meta name=Generator content="Microsoft Excel">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+x\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<style>
+<!--.font0
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;}
+.font1
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-left:1px;
+	padding-right:1px;
+	mso-ignore:padding;
+	color:#000000;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	mso-number-format:General;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	text-align:general;
+	vertical-align:middle;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-protection:locked visible;}
+.et2
+	{font-weight:700;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et3
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:center;
+	white-space:normal;}
+.et4
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	text-align:left;
+	white-space:normal;}
+.et5
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	border:.5pt solid #000000;
+	white-space:normal;}
+-->
+</style>
+</head>
+<body>
+<!--StartFragment-->
+
+STT | Test Case ID | Description | Step | Expected Result
+-- | -- | -- | -- | --
+1 | UQ-1 | Upload file Word hợp lệ | Chọn file .docx | Upload thành công
+2 | UQ-2 | Upload file PDF hợp lệ | Chọn file .pdf | Báo lỗi
+3 | UQ-3 | Upload file không hợp lệ (jpg) | Chọn file .jpg | Báo lỗi định dạng
+4 | UQ-4 | Upload file quá dung lượng | File > 10MB | Báo lỗi dung lượng
+5 | UQ-5 | Upload file rỗng | File không có nội dung | Báo lỗi rỗng
+6 | UQ-6 | Upload file có lỗi font | File word lỗi font | Cảnh báo font
+7 | UQ-7 | Upload nhiều file 1 lần | Chọn nhiều file | Upload thành công tất cả
+8 | UQ-8 | Kiểm tra parse câu hỏi | Upload file chuẩn | Câu hỏi hiển thị đúng
+9 | UQ-9 | Upload sai định dạng | Chọn file sai định dạng | Báo lỗi
+10 | UQ-10 | Upload bị gián đoạn | Tắt mạng khi upload | Báo lỗi
+11 | UQ-11 | Upload nội dung có dấu * | File có đáp án | Parse chính xác
+12 | UQ-12 | Upload nội dung có công thức toán | File chứa latex | Hiển thị đúng
+13 | UQ-13 | Upload file tiếng Việt | Có dấu | Hiển thị đúng
+14 | UQ-14 | Upload file tiếng Anh | Nội dung | Báo lỗi
+15 | UQ-15 | Upload file tiếng Trung | Nội dung | Báo lỗi
+16 | UQ-16 | Upload cùng tên file | Upload 2 file giống tên | Bình thường
+17 | UQ-17 | Upload qua drag & drop | Kéo file vào form | Thành công
+18 | UQ-18 | Upload qua API | Gửi POST /upload | Thành công
+  |   |   |   |  
+  |   |   |   |  
+
+
+<!--EndFragment-->
+</body>
+
+</html>
