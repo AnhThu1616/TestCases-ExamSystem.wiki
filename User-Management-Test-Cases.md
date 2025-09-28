@@ -96,32 +96,6 @@ STT | Test Case ID | Description | Step | Expected Result |  
 9 | UM-09 | Đăng ký thiếu mật khẩu | Bỏ trống mật khẩu → Submit | Báo lỗi |  
 10 | UM-10 | Đăng nhập thành công | Nhập đúng user/pass → Login | Thành công |  
 11 | UM-11 | Đăng xuất thành công | Nhấn Logout | Về màn hình login |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-  |   |   |   |   |  
-
-
 <!--EndFragment-->
 </body>
 
