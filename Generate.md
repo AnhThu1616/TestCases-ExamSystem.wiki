@@ -106,15 +106,6 @@ STT | Test Case ID | Description | Step | Expected Result
 19 | GE-18 | Sinh đề với cấu hình chỉ tính toán | Không có nút chọn | Lỗi
 20 | GE-20 | Sinh đề khi có 1 câu hỏi duy nhất | Upload file 1 câu → Generate | Đề sinh ra lặp lại/ báo lỗi
 21 | GE-21 | Sinh đề với dữ liệu chứa ký tự đặc biệt | Upload file có ký tự lạ | Lỗi
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-
-
 <!--EndFragment-->
 </body>
 
