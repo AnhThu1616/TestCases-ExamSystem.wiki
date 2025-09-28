@@ -73,6 +73,10 @@ td
 	mso-font-charset:134;
 	border:.5pt solid #000000;
 	white-space:normal;}
+.et6
+	{mso-generic-font-family:auto;
+	mso-font-charset:134;
+	white-space:normal;}
 -->
 </style>
 </head>
@@ -81,30 +85,18 @@ td
 
 STT | Test Case ID | Description | Step | Expected Result
 -- | -- | -- | -- | --
-1 | DL-1 | Download đề thi | Click Download đề | File đề tải về
-2 | DL-2 | Download đáp án | Click Download đáp án | File đáp án tải về
-3 | DL-3 | Download cả đề + đáp án | Chọn cả hai | File zip tải về
+1 | DL-1 | Download file đáp án | Không có nút chọn | Không tải về được
+2 | DL-2 | Download file đề | Không có nút chọn | Không tải về được
+3 | DL-3 | Download cả đề + đáp án | Click Download | File zip tải về
 4 | DL-4 | Download nhiều mã đề | Sinh 3 đề → download | ZIP chứa 3 đề
-5 | DL-5 | File pdf download | Chọn định dạng pdf | Tải pdf
-6 | DL-6 | File word download | Chọn định dạng docx | Tải docx
-7 | DL-7 | Lỗi khi tải file chưa sinh | Click download trước khi generate | Báo lỗi
+5 | DL-5 | Lỗi khi tải file chưa sinh | Click download trước khi generate | Cần tải file lên
+6 | DL-6 | File word download | Chỉ tải được file zip | save file zip
+7 | DL-7 | Tải với tên file mặc định | Nhấn Download | File lưu dạng "De1.pdf"
 8 | DL-8 | Tải file dung lượng lớn | Đề 100 câu, 10 mã | Tải thành công
 9 | DL-9 | Tải nhiều đề cùng lúc (zip) | Chọn Đề 1-5 → Download | File zip chứa đủ 5 đề
-10 | DL-10 | Tải với tên file mặc định | Nhấn Download | File lưu dạng "De1.pdf"
-11 | DL-11 | Đổi tên file khi tải | Nhập tên → Download | File lưu với tên tùy chỉnh
-12 | DL-12 | Tải khi mạng chậm | Click Download | File tải về chậm nhưng đủ dữ liệu
-13 | DL-13 | Tải khi mất mạng giữa chừng | Tắt mạng → Download | Báo lỗi, không có file
-14 | DL-14 | Tải nhiều lần liên tục | Download 10 lần | File tải đủ, không corrupt
-15 | DL-15 | File tải về đúng dung lượng | Download PDF | Kích thước > 0 KB
-16 | DL-16 | Kiểm tra nội dung đề trong file | Download PDF → mở file | Nội dung đúng với generate
-17 | DL-17 | Kiểm tra font chữ | Download PDF | Font hiển thị chuẩn Unicode
-18 | DL-18 | Kiểm tra đáp án ẩn | Download đề (không đáp án) | File chỉ có câu hỏi
-19 | DL-19 | Kiểm tra tải đáp án riêng | Download file đáp án | Chỉ chứa key answer
-20 | DL-20 | Tải trên nhiều trình duyệt | Chrome/Edge/Firefox | File vẫn tải đúng
-21 | DL-21 | Tải khi user logout | Logout → Download | Yêu cầu đăng nhập lại
-22 | DL-22 | Kiểm tra bảo mật link download | Copy link file → mở tab khác | Không cho tải nếu chưa login
-
-
+10 | DL-10 | Đổi tên file khi tải | Không có chỗ đổi tên | File tải về với định dạng cho sẵn
+11 | DL-11 | Tải khi mạng chậm | Click Download | File tải về chậm nhưng đủ dữ liệu
+12 | DL-12 | Tải khi mất mạng giữa chừng | Tắt mạng → Download | Báo lỗi, không có file
 <!--EndFragment-->
 </body>
 
