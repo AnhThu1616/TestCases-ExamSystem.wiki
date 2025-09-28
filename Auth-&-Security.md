@@ -84,12 +84,6 @@ STT | Test Case ID | Description | Step | Expected Result
 1 | AS-1 | Lưu log đăng nhập | Gửi request với token valid | API trả về thành công
 2 | AS-2 | Login bằng http | Gửi request API không token | Trả 401
 3 | AS-3 | Kiểm tra password lưu DB | Gõ URL trực tiếp | Báo lỗi 403
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-
-
 <!--EndFragment-->
 </body>
 
