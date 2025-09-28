@@ -94,17 +94,6 @@ STT | Test Case ID | Description | Step | Expected Result
 11 | DA-11 | Upload file quá 100MB | Upload file >100MB | Báo lỗi
 12 | DA-12 | Lưu trữ nhiều bộ đề cùng lúc | Upload 10 file | Chỉ up được 1 file 1 lần
 13 | DA-13 | Lưu dữ liệu khi mất kết nối | Ngắt mạng → Save | Báo lỗi
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-  |   |   |   |  
-
 
 <!--EndFragment-->
 </body>
