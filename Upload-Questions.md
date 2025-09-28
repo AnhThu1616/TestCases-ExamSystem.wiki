@@ -99,8 +99,7 @@ STT | Test Case ID | Description | Step | Expected Result
 16 | UQ-16 | Upload cùng tên file | Upload 2 file giống tên | Bình thường
 17 | UQ-17 | Upload qua drag & drop | Kéo file vào form | Thành công
 18 | UQ-18 | Upload qua API | Gửi POST /upload | Thành công
-  
-
+ 
 <!--EndFragment-->
 </body>
 
