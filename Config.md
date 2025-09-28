@@ -104,7 +104,6 @@ STT | Test Case ID | Description | Step | Expected Result
 12 | CO-12 | Chọn chỉ tính toán | Không có nút chọn | Sinh đề không được
 13 | CO-13 | Chọn trộn ngẫu nhiên | Không có nút chọn | Sinh đề không được
 14 | CO-14 | Đổi ngôn ngữ giao diện | VN → EN | Không có nút chọn
-  
 <!--EndFragment-->
 </body>
 
