@@ -81,32 +81,27 @@ td
 
 STT | Test Case ID | Description | Step | Expected Result
 -- | -- | -- | -- | --
-1 | CO-1 | Chọn 10 câu hỏi | Set số câu = 10 | Sinh ra đề 10 câu
-2 | CO-2 | Chọn số câu > số có sẵn | Chọn 100 câu khi chỉ có 50 | Báo lỗi
-3 | CO-3 | Chọn độ khó dễ | Set “Easy” | Đề toàn câu dễ
-4 | CO-4 | Chọn độ khó trung bình | Set “Medium” | Đề toàn câu TB
-5 | CO-5 | Chọn số mã đề = 5 | Set 5 | Sinh 5 mã khác nhau
-6 | CO-6 | Chọn 0 mã đề | Set 0 | Báo lỗi
-7 | CO-7 | Chọn cấu hình hợp lệ | Số câu 20, mã đề 3 | Sinh thành công
-8 | CO-8 | Lưu cấu hình mặc định | Chọn save default | Cấu hình lưu thành công
-9 | CO-9 | Chọn số câu = 20 | Config = 20 → Save | Đề có 20 câu
-10 | CO-10 | Nhập số câu âm | -5 → Save | Báo lỗi
-11 | CO-11 | Chọn chỉ lý thuyết | Save | Sinh đề toàn lý thuyết
-12 | CO-12 | Chọn chỉ tính toán | Save | Sinh đề toàn tính toán
-13 | CO-13 | Chọn trộn ngẫu nhiên | Save | Sinh đề random
-14 | CO-14 | Bỏ trống config | Save | Báo lỗi
-15 | CO-15 | Lưu config thành công | Save | Config lưu DB
-16 | CO-16 | Load lại config | Refresh | Hiển thị config cũ
-17 | CO-17 | Config không quyền | User thường → Save | Báo lỗi
-18 | CO-18 | Config nhiều bộ đề | Save cho 3 bộ đề | Lưu thành công
-19 | CO-19 | Đổi thời gian làm bài | Chọn 60p | Lưu thành công
-20 | CO-20 | Đổi ngôn ngữ giao diện | VN → EN | Hiển thị tiếng Anh
-21 | CO-21 | Bật chế độ shuffle đáp án | Save | Đáp án random
-22 | CO-22 | Bật watermark | Save | File PDF có watermark
-23 | CO-23 | Tắt watermark | Save | File PDF không có watermark
-24 | CO-24 | Config auto save | Chỉnh → không bấm Save | Tự động lưu
-25 | CO-25 | Reset config | Nhấn Reset | Về mặc định
-26 | CO-26 | Export config | Nhấn Export | File config .json tạo thành công
+1 | GE-1 | Sinh 1 mã đề | Click Generate | Xuất đề 1
+2 | GE-2 | Sinh nhiều mã đề (3) | Set 3 | Xuất 3 đề khác nhau
+3 | GE-3 | Sinh đáp án kèm đề | Tick "Tạo đề" | Xuất thêm file đáp án
+4 | GE-4 | Xáo trộn câu hỏi | Web tự chạy | Câu hỏi trộn thứ tự
+5 | GE-5 | Xáo trộn đáp án | Web tự chạy | Đáp án thay đổi
+6 | GE-6 | Sinh đề từ file pdf | Upload pdf | Báo lỗi
+7 | GE-7 | Sinh đề khi file lỗi | Upload file sai format | Báo lỗi
+8 | GE-8 | Kiểm tra sinh nhanh | Generate 10 đề | Lỗi vì số lượng đề nhiều
+9 | GE-9 | Sinh đề thành công với số câu hợp lệ (10) | Nhập số câu = 10 | Đề được sinh đủ 10 câu
+10 | GE-10 | Sinh đề với số câu = 0 | Nhập số câu = 0 | Hiện thông báo lỗi
+11 | GE-11 | Sinh đề vượt quá số câu tối đa (100) | Nhập số câu = 200 | Hiện cảnh báo và từ chối
+12 | GE-12 | Sinh đề với số câu lẻ (ví dụ 13) | Nhập 13 | Đề được sinh ra đủ 13 câu
+13 | GE-13 | Mỗi đề phải khác nhau | Sinh 2 đề liên tiếp | Nội dung câu hỏi khác nhau
+14 | GE-14 | Sinh đề khi chưa upload dữ liệu | Chưa upload file | Hiện cảnh báo "chưa có dữ liệu"
+15 | GE-15 | Sinh đề khi file câu hỏi rỗng | Upload file rỗng | Hiện thông báo lỗi
+16 | GE-16 | Sinh đề có cả lý thuyết và tính toán | Upload data đủ | Đề sinh ra chứa mix 2 loại
+17 | GE-17 | Sinh đề có đánh số tự động | Generate 3 đề | Các đề được đánh số "Đề 1, Đề 2, Đề 3"
+18 | GE-18 | Sinh đề với cấu hình chỉ lý thuyết | Không có nút chọn | lỗi
+19 | GE-18 | Sinh đề với cấu hình chỉ tính toán | Không có nút chọn | Lỗi
+20 | GE-20 | Sinh đề khi có 1 câu hỏi duy nhất | Upload file 1 câu → Generate | Đề sinh ra lặp lại/ báo lỗi
+21 | GE-21 | Sinh đề với dữ liệu chứa ký tự đặc biệt | Upload file có ký tự lạ | Lỗi
 
 
 <!--EndFragment-->
